@@ -6,20 +6,21 @@ variables:
 
 
 stages:
+  - build
   - docker
   - deploy
 
-# Step 1️⃣ 用 Maven 打包 Jar
-# build_job:
-#   stage: build
-#   image: maven:3.8.8-eclipse-temurin-17
-#   script:
-#     - mvn clean package -DskipTests
-#   artifacts:
-#     paths:
-#       - target/*.jar
+Step 1️⃣ 用 Maven 打包 Jar
+build_job:
+  stage: build
+  image: maven:3.8.8-eclipse-temurin-17
+  script:
+    - mvn clean package -DskipTests
+  artifacts:
+    paths:
+      - target/*.jar
 
-# Step 2️⃣ 建立並推上 Docker Hub（可選）
+Step 2️⃣ 建立並推上 Docker Hub（可選）
 docker_build_push:
   stage: docker
   image: docker:24.0.5
@@ -42,7 +43,7 @@ deploy_local:
   stage: deploy
   script:
     - echo "🚀 停止舊容器並啟動新版本"
-    - cd C:\docker\bi-app       # ⚠️ Windows 寫法；Linux 改成 /home/ubuntu/bi-app
+    # - cd C:\docker\bi-app       # ⚠️ Windows 寫法；Linux 改成 /home/ubuntu/bi-app
     - docker compose pull        # 拉最新 image（如果有推上 Docker Hub）
     - docker compose down
     - docker compose up -d
