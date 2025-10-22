@@ -10,7 +10,7 @@ stages:
   - docker
   - deploy
 
-Step 1️⃣ 用 Maven 打包 Jar
+#Step 1️⃣ 用 Maven 打包 Jar
 build_job:
   stage: build
   image: maven:3.8.8-eclipse-temurin-17
@@ -20,7 +20,7 @@ build_job:
     paths:
       - target/*.jar
 
-Step 2️⃣ 建立並推上 Docker Hub（可選）
+#Step 2️⃣ 建立並推上 Docker Hub（可選）
 docker_build_push:
   stage: docker
   image: docker:24.0.5
