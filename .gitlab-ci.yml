@@ -1,3 +1,10 @@
+variables:
+  GIT_STRATEGY: clone
+  GIT_CHECKOUT: "true"
+  GIT_CLEAN_FLAGS: none
+  CI_REPOSITORY_URL: "http://192.168.2.147:8090/root/chungjendashboard_java.git"
+
+
 stages:
   - docker
   - deploy
