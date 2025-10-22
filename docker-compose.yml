@@ -2,7 +2,7 @@ version: "3.8"
 
 services:
   spring-app:
-    image: cicddashboard-image:latest
+    image: loveaoe33/cicddashboard-image:latest
     build: .
     container_name: dashboard-cicd-container
     ports:
