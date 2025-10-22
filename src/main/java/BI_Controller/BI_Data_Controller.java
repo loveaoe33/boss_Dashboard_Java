@@ -49,7 +49,7 @@ public class BI_Data_Controller {
 	
 	@GetMapping("BI_Data_Controller/cicdTest2") // compareLastMonth
 	public String cicdTest2() {
-		return "CICDSucesaddddd555dsds";
+		return "CICDSucesaddddd555ddddsds";
 	}
 	
 	@GetMapping("BI_Data_Controller/cicdTest") // compareLastMonth
