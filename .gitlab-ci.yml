@@ -1,0 +1,43 @@
+stages:
+  - docker
+  - deploy
+
+# Step 1️⃣ 用 Maven 打包 Jar
+# build_job:
+#   stage: build
+#   image: maven:3.8.8-eclipse-temurin-17
+#   script:
+#     - mvn clean package -DskipTests
+#   artifacts:
+#     paths:
+#       - target/*.jar
+
+# Step 2️⃣ 建立並推上 Docker Hub（可選）
+docker_build_push:
+  stage: docker
+  image: docker:24.0.5
+  services:
+    - docker:dind
+  variables:
+    DOCKER_DRIVER: overlay2
+  script:
+    - echo "🚀 登入 Docker Hub"
+    - docker login -u "$DOCKER_HUB_USER" -p "$DOCKER_HUB_PASSWORD"
+    - echo "🧱 建立 Docker Image"
+    - docker build -t $DOCKER_HUB_USER/cicdDashboard-image:latest .
+    - echo "⬆️ 推送到 Docker Hub"
+    - docker push $DOCKER_HUB_USER/cicdDashboard-image:latest
+  rules:
+    - when: always
+
+# Step 3️⃣ 在本機執行 docker compose up
+deploy_local:
+  stage: deploy
+  script:
+    - echo "🚀 停止舊容器並啟動新版本"
+    - cd C:\docker\bi-app       # ⚠️ Windows 寫法；Linux 改成 /home/ubuntu/bi-app
+    - docker compose pull        # 拉最新 image（如果有推上 Docker Hub）
+    - docker compose down
+    - docker compose up -d
+  rules:
+    - when: always
