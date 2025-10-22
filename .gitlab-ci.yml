@@ -32,9 +32,9 @@ docker_build_push:
     - echo "🚀 登入 Docker Hub"
     - docker login -u "$DOCKER_HUB_USER" -p "$DOCKER_HUB_PASSWORD"
     - echo "🧱 建立 Docker Image"
-    - docker build -t $DOCKER_HUB_USER/cicdDashboard-image:latest .
+    - docker build -t $DOCKER_HUB_USER/cicddashboard-image:latest .
     - echo "⬆️ 推送到 Docker Hub"
-    - docker push $DOCKER_HUB_USER/cicdDashboard-image:latest
+    - docker push $DOCKER_HUB_USER/cicddashboard-image:latest
   rules:
     - when: always
 
