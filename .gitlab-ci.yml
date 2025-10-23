@@ -1,31 +1,32 @@
 stages:
-  - build
+  # - build
   - docker
   - deploy
 
-#Step 1️⃣ 用 Maven 打包 Jar
-build_job:
-  stage: build
-  image: maven:3.8.8-eclipse-temurin-17
-  script:
-    - mvn clean package -DskipTests
-    - ls -R target  # 檢查實際 jar 名稱
-  artifacts:
-    paths:
-      - target/boss_BI_React_React-1-0.0.1-SNAPSHOT.jar
-    expire_in: 1 hour  # 可設定保留時間
+# #Step 1️⃣ 用 Maven 打包 Jar
+# build_job:
+#   stage: build
+#   image: maven:3.8.8-eclipse-temurin-17
+#   script:
+#     - mvn clean package -DskipTests
+#     - ls -R target  # 檢查實際 jar 名稱
+#   artifacts:
+#     paths:
+#       - target/boss_BI_React_React-1-0.0.1-SNAPSHOT.jar
 
-#Step 2️⃣ 建立並推上 Docker Hub（可選）
+#     expire_in: 1 hour  # 可設定保留時間
+#Step 1️⃣ 建立並推上 Docker Hub（包含 Maven 打包）
 docker_build_push:
   stage: docker
-  image: docker:24.0.5
+  image: maven:3.8.8-eclipse-temurin-17
   services:
     - docker:dind
-  dependencies:
-    - build_job
   variables:
     DOCKER_DRIVER: overlay2
   script:
+    - echo "🧪 打包 Maven 專案"
+    - mvn clean package -DskipTests
+    - ls -R target  # 確認 jar 生成
     - echo "🚀 登入 Docker Hub"
     - docker login -u "$DOCKER_HUB_USER" -p "$DOCKER_HUB_PASSWORD"
     - echo "🧱 建立 Docker Image"
