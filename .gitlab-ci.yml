@@ -12,6 +12,7 @@ build_job:
   artifacts:
     paths:
       - chungjendashboard_java/target/boss_BI_React_React-1-0.0.1-SNAPSHOT.jar
+    expire_in: 1 hour  # 可設定保留時間
 
 #Step 2️⃣ 建立並推上 Docker Hub（可選）
 docker_build_push:
@@ -19,6 +20,8 @@ docker_build_push:
   image: docker:24.0.5
   services:
     - docker:dind
+  dependencies:
+    - build_job
   variables:
     DOCKER_DRIVER: overlay2
   script:
