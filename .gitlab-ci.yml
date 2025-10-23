@@ -12,7 +12,7 @@ build_job:
     - ls -R target  # 檢查實際 jar 名稱
   artifacts:
     paths:
-      - chungjendashboard_java/target/boss_BI_React_React-1-0.0.1-SNAPSHOT.jar
+      - target/boss_BI_React_React-1-0.0.1-SNAPSHOT.jar
     expire_in: 1 hour  # 可設定保留時間
 
 #Step 2️⃣ 建立並推上 Docker Hub（可選）
