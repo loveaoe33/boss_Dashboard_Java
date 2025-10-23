@@ -9,7 +9,7 @@ build_job:
   image: maven:3.8.8-eclipse-temurin-17
   script:
     - mvn clean package -DskipTests
-    - ls -R chungjendashboard_java/target
+    - ls -R target  # 檢查實際 jar 名稱
   artifacts:
     paths:
       - chungjendashboard_java/target/boss_BI_React_React-1-0.0.1-SNAPSHOT.jar
