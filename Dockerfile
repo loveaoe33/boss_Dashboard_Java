@@ -5,6 +5,6 @@ FROM openjdk:17-jdk-slim
 WORKDIR /app
 
 # 複製 jar 檔
-COPY chungjendashboard_java/target/boss_BI_React_React-1-0.0.1-SNAPSHOT.jar boss_bi.jar
+COPY target/boss_BI_React_React-1-0.0.1-SNAPSHOT.jar boss_bi.jar
 
 ENTRYPOINT ["java", "-jar", "boss_bi.jar"]
