@@ -5,7 +5,7 @@ FROM openjdk:17-jdk-slim
 WORKDIR /app
 
 # 從 target 目錄將 jar 包複製到容器中
-COPY target/*.jar app.jar
+COPY target/*.jar boss_bi.jar
 
 # 啟動應用程式
 CMD ["java", "-jar", "boss_bi.jar"]
