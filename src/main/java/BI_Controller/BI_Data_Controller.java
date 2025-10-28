@@ -208,7 +208,7 @@ public class BI_Data_Controller {
 	
 	@RequestMapping("BI_Data_Controller/getClientInfo")
 	public Map<String, String> getClientInfo(HttpServletRequest request) {
-	    String ip = request.getHeader("X-Forwarded-For");
+		String ip = request.getRemoteAddr();
 	    if (ip == null || ip.isEmpty()) {
 	        ip = request.getRemoteAddr();
 	    }
