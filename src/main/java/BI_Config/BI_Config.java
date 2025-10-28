@@ -10,6 +10,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import BI_Lib.BI_JudgeCase;
 import BI_Lib.BI_RangeDate;
+import BI_Lib.BI_Security;
 import BI_Object.QueryMethod;
 import BI_Object.date_Condition;
 import BI_Object.select_Condition;
@@ -57,6 +58,12 @@ public class BI_Config {
     @Bean
     public DecimalFormat getDecimal() {
     	return new DecimalFormat("#,###.##");
+
+    }
+    
+    @Bean 
+    BI_Security getSecurity() {
+    	return new BI_Security();
 
     }
 }

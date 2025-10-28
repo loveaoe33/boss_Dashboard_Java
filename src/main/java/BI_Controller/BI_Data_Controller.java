@@ -1,11 +1,13 @@
 package BI_Controller;
 
 import java.util.HashMap;
+import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -15,6 +17,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 
 import BI_Lib.BI_RangeDate;
+import BI_Lib.BI_Security;
 import BI_Object.RequestData;
 import BI_Object.RequestData.CompareType;
 import BI_Object.date_Condition;
@@ -24,6 +27,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import jakarta.servlet.http.HttpServletRequest;
 
 @SpringBootApplication
 @RestController
@@ -33,12 +37,14 @@ public class BI_Data_Controller {
 	private Boss_BiServer boss_BiServe;
 	private BI_RangeDate bI_RangeDate;
 	private ObjectMapper mapper;
+	private BI_Security bI_Security;
 
 	@Autowired
-	public BI_Data_Controller(Boss_BiServer boss_BiServe, BI_RangeDate bI_RangeDate, ObjectMapper mapper) {
+	public BI_Data_Controller(Boss_BiServer boss_BiServe, BI_RangeDate bI_RangeDate, ObjectMapper mapper,BI_Security bI_Security) {
 
 		this.boss_BiServe = boss_BiServe;
 		this.bI_RangeDate = bI_RangeDate;
+		this.bI_Security=bI_Security;
 		this.mapper = mapper;
 
 	}
@@ -178,23 +184,37 @@ public class BI_Data_Controller {
 	@ApiResponses({ @ApiResponse(responseCode = "200", description = "發送成功"),
 			@ApiResponse(responseCode = "400", description = "參數錯誤") })
 	@GetMapping("BI_Data_Controller/initAmountData")
-	public String initAmointData() throws JsonProcessingException { // initData
-		RequestData data = RequestData.builder().amountCase(null).chartType(null).compareRadio("initData")
-				.compareType(null).build();
-		return boss_BiServe.compareCash(data);
+	public String initAmointData(@RequestParam String address) throws JsonProcessingException { // initData
+	
+			RequestData data = RequestData.builder().amountCase(null).chartType(null).compareRadio("initData")
+					.compareType(null).build();
+			return boss_BiServe.compareCash(data);
+
 	}
 
 	@Operation(summary = "select condition")
 	@ApiResponses({ @ApiResponse(responseCode = "200", description = "發送成功"),
 			@ApiResponse(responseCode = "400", description = "參數錯誤") })
-
 	@GetMapping("BI_Data_Controller/test2")
 	public String getSQLSelect(@RequestParam String sqlSelect) throws JsonMappingException, JsonProcessingException {
 		System.out.println("有近2" + sqlSelect);
 
-		RequestData requestData = mapper.readValue(sqlSelect, RequestData.class);
-		System.out.println("有近2" + requestData.getChartType());
+//		RequestData requestData = mapper.readValue(sqlSelect, RequestData.class);
+//		System.out.println("有近2" + requestData.getChartType());
 		return "123";
+	}
+	
+	
+	
+	@RequestMapping("BI_Data_Controller/getClientInfo")
+	public Map<String, String> getClientInfo(HttpServletRequest request) {
+	    String ip = request.getHeader("X-Forwarded-For");
+	    if (ip == null || ip.isEmpty()) {
+	        ip = request.getRemoteAddr();
+	    }
+	    Map<String, String> result = new HashMap<>();
+	    result.put("ip", ip);
+	    return result;
 	}
 
 }
