@@ -40,103 +40,108 @@ public class BI_Data_Controller {
 	private BI_Security bI_Security;
 
 	@Autowired
-	public BI_Data_Controller(Boss_BiServer boss_BiServe, BI_RangeDate bI_RangeDate, ObjectMapper mapper,BI_Security bI_Security) {
+	public BI_Data_Controller(Boss_BiServer boss_BiServe, BI_RangeDate bI_RangeDate, ObjectMapper mapper,
+			BI_Security bI_Security) {
 
 		this.boss_BiServe = boss_BiServe;
 		this.bI_RangeDate = bI_RangeDate;
-		this.bI_Security=bI_Security;
+		this.bI_Security = bI_Security;
 		this.mapper = mapper;
 
 	}
 
 //	@RequestParam String sqlSelect
-	
-	
-	
+
 	@GetMapping("BI_Data_Controller/cicdTest2") // compareLastMonth
 	public String cicdTest2() {
 		return "CICDSucesaddddd555ddddddddddsaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaddddddsds";
 	}
-	
+
 	@GetMapping("BI_Data_Controller/cicdTest") // compareLastMonth
 	public String cicdTest() {
 		return "CICDSucesaddddsds";
 	}
-	
+
 	@GetMapping("BI_Data_Controller/callCompareLast") // compareLastMonth
-	public String callCompareLast(@RequestParam String sqlSelect) throws JsonProcessingException { // ok
+	public String callCompareLast(HttpServletRequest request,@RequestParam String sqlSelect) throws JsonProcessingException { // ok
 		HashMap<String, String> result = new HashMap<>();
 //		CompareType compareType = CompareType.builder().startDate("").endDate("")
 //				.compareStartDate("").compareEndDate("").build();
 //
 //		RequestData data = RequestData.builder().amountCase("健保/自費").chartType(null).compareRadio("lastYear")
 //				.ouLldCase("門診/住院").compareType(compareType).build();
-		RequestData data=mapper.readValue(sqlSelect, RequestData.class);
-		System.out.println("callCompareLast有近" +boss_BiServe.compareCash(data));		
-		return boss_BiServe.compareCash(data);
-	}
-
-	@GetMapping("BI_Data_Controller/callCompareLasttest") // compareLastMonth
-	public HashMap<String, String> callCompareLasttest() throws JsonProcessingException { // ok
-		HashMap<String, String> result = new HashMap<>();
-		CompareType compareType = CompareType.builder().startDate("20250101").endDate("20250131")
-				.compareStartDate("20240101").compareEndDate("20240131").build();
-
-		RequestData data = RequestData.builder().amountCase("健保/自費").chartType(null).compareRadio("lastYear")
-				.ouLldCase("門診/住院").compareType(compareType).build();
-
-		if (boss_BiServe.compareCash(data).equals("fail")) {
-			System.out.print("進1");
-
-			return null;
-		} else {
-			System.out.print("進2");
-			String[] json = boss_BiServe.compareCash(data).split("_");
-			result.put("lastYear", json[0]);
-			result.put("thisYear", json[1]);
-			return result;
-
-		}
-
-	}
-
-	@GetMapping("BI_Data_Controller/callCompareLasttest2") // compareLastMonth
-	public HashMap<String, String> callCompareLasttest2() throws JsonProcessingException { // ok
-		HashMap<String, String> result = new HashMap<>();
-		CompareType compareType = CompareType.builder().startDate("20250101").endDate("20250531")
-				.compareStartDate("20240401").compareEndDate("20241131").build();
-
-		RequestData data = RequestData.builder().amountCase("健保/自費").chartType(null).compareRadio("lastYear")
-				.ouLldCase("住院").compareType(compareType).build();
-
-		if (boss_BiServe.compareCash(data).equals("fail")) {
-			System.out.print("進1");
-
-			return null;
-		} else {
-			if (boss_BiServe.compareCash(data) != "") {
-				System.out.print("進2sss"+boss_BiServe.compareCash(data));
-
-				String[] json = boss_BiServe.compareCash(data).split("_");
-				result.put("lastYear", json[0]);
-				result.put("thisYear", json[1]);
-				return result;
-
-			}
-
-			return null;
-
-		}
-
-	}
-	
-	
-	
-	@GetMapping("BI_Data_Controller/callCompareOtherYear") // compareLastMonth
-	public String callCompareOtherYear(@RequestParam String sqlSelect) throws JsonProcessingException { // ok
 		
-		RequestData requestData = mapper.readValue(sqlSelect, RequestData.class);
+		if (bI_Security.check_Adress(bI_Security.get_Address(request))) {
+			RequestData data = mapper.readValue(sqlSelect, RequestData.class);
+			return boss_BiServe.compareCash(data);
 
+		} else {
+			return "None Primission";
+
+		}
+		
+		
+
+	}
+
+//	@GetMapping("BI_Data_Controller/callCompareLasttest") // compareLastMonth
+//	public HashMap<String, String> callCompareLasttest() throws JsonProcessingException { // ok
+//		HashMap<String, String> result = new HashMap<>();
+//		CompareType compareType = CompareType.builder().startDate("20250101").endDate("20250131")
+//				.compareStartDate("20240101").compareEndDate("20240131").build();
+//
+//		RequestData data = RequestData.builder().amountCase("健保/自費").chartType(null).compareRadio("lastYear")
+//				.ouLldCase("門診/住院").compareType(compareType).build();
+//
+//		if (boss_BiServe.compareCash(data).equals("fail")) {
+//			System.out.print("進1");
+//
+//			return null;
+//		} else {
+//			System.out.print("進2");
+//			String[] json = boss_BiServe.compareCash(data).split("_");
+//			result.put("lastYear", json[0]);
+//			result.put("thisYear", json[1]);
+//			return result;
+//
+//		}
+//
+//	}
+
+//	@GetMapping("BI_Data_Controller/callCompareLasttest2") // compareLastMonth
+//	public HashMap<String, String> callCompareLasttest2() throws JsonProcessingException { // ok
+//		HashMap<String, String> result = new HashMap<>();
+//		CompareType compareType = CompareType.builder().startDate("20250101").endDate("20250531")
+//				.compareStartDate("20240401").compareEndDate("20241131").build();
+//
+//		RequestData data = RequestData.builder().amountCase("健保/自費").chartType(null).compareRadio("lastYear")
+//				.ouLldCase("住院").compareType(compareType).build();
+//
+//		if (boss_BiServe.compareCash(data).equals("fail")) {
+//			System.out.print("進1");
+//
+//			return null;
+//		} else {
+//			if (boss_BiServe.compareCash(data) != "") {
+//				System.out.print("進2sss" + boss_BiServe.compareCash(data));
+//
+//				String[] json = boss_BiServe.compareCash(data).split("_");
+//				result.put("lastYear", json[0]);
+//				result.put("thisYear", json[1]);
+//				return result;
+//
+//			}
+//
+//			return null;
+//
+//		}
+//
+//	}
+
+	@GetMapping("BI_Data_Controller/callCompareOtherYear") // compareLastMonth
+	public String callCompareOtherYear(HttpServletRequest request,@RequestParam String sqlSelect) throws JsonProcessingException { // ok
+
+		RequestData requestData = mapper.readValue(sqlSelect, RequestData.class);
 
 //		CompareType compareType = CompareType.builder().startDate("2025/01/03").endDate("2025/11/31")
 //				.compareStartDate("2024/04/03").compareEndDate("2024/10/31").build();
@@ -144,27 +149,18 @@ public class BI_Data_Controller {
 //		RequestData data = RequestData.builder().amountCase("健保/自費").chartType(null).compareRadio("otherYear")
 //				.ouLldCase("住院").compareType(compareType).build();
 //      
-		if (boss_BiServe.compareCash(requestData).equals("fail")) {
-			System.out.print("進1");
-
-			return null;
+		if (bI_Security.check_Adress(bI_Security.get_Address(request))) {
+			 boss_BiServe.compareCash(requestData);
 		} else {
-			if (boss_BiServe.compareCash(requestData) != "") {;
-			System.out.print("進otherYear");
-
-				return boss_BiServe.compareCash(requestData);
-
-			}
-
-			return null;
-
+			return "None Primission";
 		}
-
-	}
+			
 	
 
+	}
+
 	@GetMapping("BI_Data_Controller/callRangeAmount")
-	public String callRangeAmount(@RequestParam String sqlSelect) throws JsonProcessingException {
+	public String callRangeAmount(HttpServletRequest request,@RequestParam String sqlSelect) throws JsonProcessingException {
 //		RequestData data = RequestData.builder().amountCase(null).chartType(null).compareRadio("localYear")
 //				.compareType(null).build();
 //		System.out.print(sqlSelect);
@@ -175,20 +171,36 @@ public class BI_Data_Controller {
 //		RequestData data = RequestData.builder().amountCase("健保/自費").chartType(null).compareRadio("otherYear")
 //				.ouLldCase("住院").compareType(compareType).build();
 		
+		if (bI_Security.check_Adress(bI_Security.get_Address(request))) {
+			RequestData requestData = mapper.readValue(sqlSelect, RequestData.class);
+			return boss_BiServe.compareCash(requestData);
+
+		} else {
+			return "None Primission";
+
 		
-		RequestData requestData = mapper.readValue(sqlSelect, RequestData.class);
-		return boss_BiServe.compareCash(requestData);
+			
+			
+
+
 
 	}
 
 	@ApiResponses({ @ApiResponse(responseCode = "200", description = "發送成功"),
 			@ApiResponse(responseCode = "400", description = "參數錯誤") })
 	@GetMapping("BI_Data_Controller/initAmountData")
-	public String initAmointData(HttpServletRequest request,@RequestParam String address) throws JsonProcessingException { // initData
-	
+	public String initAmointData(HttpServletRequest request, @RequestParam String address)
+			throws JsonProcessingException { // initData
+
+		if (bI_Security.check_Adress(bI_Security.get_Address(request))) {
 			RequestData data = RequestData.builder().amountCase(null).chartType(null).compareRadio("initData")
 					.compareType(null).build();
 			return boss_BiServe.compareCash(data);
+
+		} else {
+			return "0,0,0,0,0";
+
+		}
 
 	}
 
@@ -203,41 +215,37 @@ public class BI_Data_Controller {
 //		System.out.println("有近2" + requestData.getChartType());
 		return "123";
 	}
-	
-	
-	
+
 	@RequestMapping("BI_Data_Controller/getClientInfo")
 	public Map<String, String> getClientInfo(HttpServletRequest request) {
-	    String ip = null;
+		String ip = null;
 
-	    // 優先讀取真實客戶端 IP（由 Nginx 傳遞）
-	    ip = request.getHeader("X-Forwarded-For");
-	    if (ip != null && ip.contains(",")) {
-	        // 如果有多層代理，只取第一個 IP
-	        ip = ip.split(",")[0].trim();
-	    }
+		// 優先讀取真實客戶端 IP（由 Nginx 傳遞）
+		ip = request.getHeader("X-Forwarded-For");
+		if (ip != null && ip.contains(",")) {
+			// 如果有多層代理，只取第一個 IP
+			ip = ip.split(",")[0].trim();
+		}
 
-	    // 若沒有 X-Forwarded-For，就嘗試讀 X-Real-IP
-	    if (ip == null || ip.isEmpty() || "unknown".equalsIgnoreCase(ip)) {
-	        ip = request.getHeader("X-Real-IP");
-	    }
+		// 若沒有 X-Forwarded-For，就嘗試讀 X-Real-IP
+		if (ip == null || ip.isEmpty() || "unknown".equalsIgnoreCase(ip)) {
+			ip = request.getHeader("X-Real-IP");
+		}
 
-	    // 若仍抓不到，才使用 request.getRemoteAddr()
-	    if (ip == null || ip.isEmpty() || "unknown".equalsIgnoreCase(ip)) {
-	        ip = request.getRemoteAddr();
-	    }
+		// 若仍抓不到，才使用 request.getRemoteAddr()
+		if (ip == null || ip.isEmpty() || "unknown".equalsIgnoreCase(ip)) {
+			ip = request.getRemoteAddr();
+		}
 
-	    Map<String, String> result = new HashMap<>();
-	    if(bI_Security.check_Adress(ip)) {
-		    result.put("ip true", ip);
+		Map<String, String> result = new HashMap<>();
+		if (bI_Security.check_Adress(bI_Security.get_Address(request))) {
+			result.put("ip true", ip);
 
-	    	
-	    }else {
-		    result.put("ip false", ip);
+		} else {
+			result.put("ip false", ip);
 
-	    	
-	    }
-	    return result;
+		}
+		return result;
 	}
 
 }
