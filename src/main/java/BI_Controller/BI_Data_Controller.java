@@ -208,10 +208,25 @@ public class BI_Data_Controller {
 	
 	@RequestMapping("BI_Data_Controller/getClientInfo")
 	public Map<String, String> getClientInfo(HttpServletRequest request) {
-		String ip = request.getRemoteAddr();
-	    if (ip == null || ip.isEmpty()) {
+	    String ip = null;
+
+	    // 優先讀取真實客戶端 IP（由 Nginx 傳遞）
+	    ip = request.getHeader("X-Forwarded-For");
+	    if (ip != null && ip.contains(",")) {
+	        // 如果有多層代理，只取第一個 IP
+	        ip = ip.split(",")[0].trim();
+	    }
+
+	    // 若沒有 X-Forwarded-For，就嘗試讀 X-Real-IP
+	    if (ip == null || ip.isEmpty() || "unknown".equalsIgnoreCase(ip)) {
+	        ip = request.getHeader("X-Real-IP");
+	    }
+
+	    // 若仍抓不到，才使用 request.getRemoteAddr()
+	    if (ip == null || ip.isEmpty() || "unknown".equalsIgnoreCase(ip)) {
 	        ip = request.getRemoteAddr();
 	    }
+
 	    Map<String, String> result = new HashMap<>();
 	    result.put("ip", ip);
 	    return result;
