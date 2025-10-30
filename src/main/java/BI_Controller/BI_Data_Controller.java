@@ -71,7 +71,7 @@ public class BI_Data_Controller {
 //		RequestData data = RequestData.builder().amountCase("健保/自費").chartType(null).compareRadio("lastYear")
 //				.ouLldCase("門診/住院").compareType(compareType).build();
 		
-		if (bI_Security.check_Adress(bI_Security.get_Address(request))) {
+		if (bI_Security.check_Adress(request)) {
 			RequestData data = mapper.readValue(sqlSelect, RequestData.class);
 			return boss_BiServe.compareCash(data);
 
@@ -149,7 +149,7 @@ public class BI_Data_Controller {
 //		RequestData data = RequestData.builder().amountCase("健保/自費").chartType(null).compareRadio("otherYear")
 //				.ouLldCase("住院").compareType(compareType).build();
 //      
-		if (bI_Security.check_Adress(bI_Security.get_Address(request))) {
+		if (bI_Security.check_Adress(request)) {
 			return boss_BiServe.compareCash(requestData);
 		} else {
 			return "None Primission";
@@ -168,7 +168,7 @@ public class BI_Data_Controller {
 //		RequestData data = RequestData.builder().amountCase("健保/自費").chartType(null).compareRadio("otherYear")
 //				.ouLldCase("住院").compareType(compareType).build();
 		
-		if (bI_Security.check_Adress(bI_Security.get_Address(request))) {
+		if (bI_Security.check_Adress(request)) {
 			RequestData requestData = mapper.readValue(sqlSelect, RequestData.class);
 			return boss_BiServe.compareCash(requestData);
 
@@ -183,10 +183,10 @@ public class BI_Data_Controller {
 	@ApiResponses({ @ApiResponse(responseCode = "200", description = "發送成功"),
 			@ApiResponse(responseCode = "400", description = "參數錯誤")})
 	@GetMapping("BI_Data_Controller/initAmountData")
-	public String initAmointData(HttpServletRequest request, @RequestParam String address)
+	public String initAmointData(HttpServletRequest request)
 			throws JsonProcessingException { // initData
 
-		if (bI_Security.check_Adress(bI_Security.get_Address(request))) {
+		if (bI_Security.check_Adress(request)) {
 			RequestData data = RequestData.builder().amountCase(null).chartType(null).compareRadio("initData")
 					.compareType(null).build();
 			return boss_BiServe.compareCash(data);
@@ -233,7 +233,7 @@ public class BI_Data_Controller {
 		}
 
 		Map<String, String> result = new HashMap<>();
-		if (bI_Security.check_Adress(bI_Security.get_Address(request))) {
+		if (bI_Security.check_Adress(request)) {
 			result.put("ip true", ip);
 
 		} else {

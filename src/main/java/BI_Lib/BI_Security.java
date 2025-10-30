@@ -13,7 +13,7 @@ public class BI_Security {
 		add_Address();
 	}
 	
-	public String get_Address(HttpServletRequest request) {
+	private String get_Address(HttpServletRequest request) {
 	    String ip = null;
 
 	    // 優先讀取真實客戶端 IP（由 Nginx 傳遞）
@@ -32,16 +32,18 @@ public class BI_Security {
 	    if (ip == null || ip.isEmpty() || "unknown".equalsIgnoreCase(ip)) {
 	        ip = request.getRemoteAddr();
 	    }
+	    System.out.print("ip位置:"+ip);
 		return ip;
 	}
 	
-	public void add_Address() {
+	private void add_Address() {
 		address_List.add("192.168.2.171");
 		address_List.add("192.168.2.244");
+		address_List.add("0:0:0:0:0:0:0:1");
 	}
 	
-	public boolean check_Adress(String address) {
-	   boolean address_Check=address_List.stream().anyMatch(s->s.equals(address));
+	public boolean check_Adress(HttpServletRequest request) {
+	   boolean address_Check=address_List.stream().anyMatch(s->s.equals(get_Address(request)));
 	   return address_Check;
 				
 	}
