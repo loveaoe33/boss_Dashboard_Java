@@ -184,7 +184,7 @@ public class BI_Data_Controller {
 	@ApiResponses({ @ApiResponse(responseCode = "200", description = "發送成功"),
 			@ApiResponse(responseCode = "400", description = "參數錯誤") })
 	@GetMapping("BI_Data_Controller/initAmountData")
-	public String initAmointData(@RequestParam String address) throws JsonProcessingException { // initData
+	public String initAmointData(HttpServletRequest request,@RequestParam String address) throws JsonProcessingException { // initData
 	
 			RequestData data = RequestData.builder().amountCase(null).chartType(null).compareRadio("initData")
 					.compareType(null).build();
@@ -228,7 +228,15 @@ public class BI_Data_Controller {
 	    }
 
 	    Map<String, String> result = new HashMap<>();
-	    result.put("ip", ip);
+	    if(bI_Security.check_Adress(ip)) {
+		    result.put("ip true", ip);
+
+	    	
+	    }else {
+		    result.put("ip false", ip);
+
+	    	
+	    }
 	    return result;
 	}
 

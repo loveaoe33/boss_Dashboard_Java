@@ -12,8 +12,8 @@ public class BI_Security {
 	}
 	
 	public void add_Address() {
-		address_List.add("loveaoe33/192.168.2.171");
-		address_List.add("192.168.2.243");
+		address_List.add("192.168.2.171");
+		address_List.add("192.168.2.244");
 	}
 	
 	public boolean check_Adress(String address) {
