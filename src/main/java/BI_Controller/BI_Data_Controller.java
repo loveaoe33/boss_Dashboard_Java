@@ -150,13 +150,10 @@ public class BI_Data_Controller {
 //				.ouLldCase("住院").compareType(compareType).build();
 //      
 		if (bI_Security.check_Adress(bI_Security.get_Address(request))) {
-			 boss_BiServe.compareCash(requestData);
+			return boss_BiServe.compareCash(requestData);
 		} else {
 			return "None Primission";
-		}
-			
-	
-
+		}		
 	}
 
 	@GetMapping("BI_Data_Controller/callRangeAmount")
@@ -178,16 +175,13 @@ public class BI_Data_Controller {
 		} else {
 			return "None Primission";
 
-		
-			
-			
 
-
+		}
 
 	}
 
 	@ApiResponses({ @ApiResponse(responseCode = "200", description = "發送成功"),
-			@ApiResponse(responseCode = "400", description = "參數錯誤") })
+			@ApiResponse(responseCode = "400", description = "參數錯誤")})
 	@GetMapping("BI_Data_Controller/initAmountData")
 	public String initAmointData(HttpServletRequest request, @RequestParam String address)
 			throws JsonProcessingException { // initData
@@ -198,9 +192,10 @@ public class BI_Data_Controller {
 			return boss_BiServe.compareCash(data);
 
 		} else {
-			return "0,0,0,0,0";
+			return "0_0_0_0_0";
 
 		}
+		
 
 	}
 
