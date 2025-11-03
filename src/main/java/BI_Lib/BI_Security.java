@@ -48,12 +48,9 @@ public class BI_Security {
 	
 	
 	public String get_Adress(HttpServletRequest request) {
-	    String ip = request.getHeader("X-Forwarded-For");
+         String ip = request.getHeader("X-Real-IP");
 
-	    // 若沒有 X-Forwarded-For，就嘗試讀 X-Real-IP
-	    if (ip == null || ip.isEmpty() || "unknown".equalsIgnoreCase(ip)) {
-	        ip = request.getHeader("X-Real-IP");
-	    }		
+	  	
 	    return ip;
 					
 		}
