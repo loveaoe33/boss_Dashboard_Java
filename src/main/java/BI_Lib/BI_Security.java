@@ -37,6 +37,7 @@ public class BI_Security {
 	private void add_Address() {
 		address_List.add("192.168.2.171");
 		address_List.add("192.168.2.244");
+		address_List.add("192.168.2.147");
 		address_List.add("0:0:0:0:0:0:0:1");
 	}
 	
