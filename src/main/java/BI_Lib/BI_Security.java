@@ -18,7 +18,7 @@ public class BI_Security {
 	    String ip = request.getHeader("X-Forwarded-For");
 	    if (ip != null && ip.contains(",")) {
 	        // 如果有多層代理，只取第一個 IP
-	        ip = ip.split(",")[0].trim();
+	        ip = ip.split(",")[1].trim();
 	    }
 
 	    // 若沒有 X-Forwarded-For，就嘗試讀 X-Real-IP
