@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -16,8 +17,10 @@ import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 
+import BI_Lib.BI_HttpMethod;
 import BI_Lib.BI_RangeDate;
 import BI_Lib.BI_Security;
+import BI_Object.AccountData;
 import BI_Object.RequestData;
 import BI_Object.RequestData.CompareType;
 import BI_Object.date_Condition;
@@ -38,15 +41,18 @@ public class BI_Data_Controller {
 	private BI_RangeDate bI_RangeDate;
 	private ObjectMapper mapper;
 	private BI_Security bI_Security;
+	private BI_HttpMethod bI_HttpMethod;
 
 	@Autowired
 	public BI_Data_Controller(Boss_BiServer boss_BiServe, BI_RangeDate bI_RangeDate, ObjectMapper mapper,
-			BI_Security bI_Security) {
+			BI_Security bI_Security,BI_HttpMethod bI_HttpMethod) {
 
 		this.boss_BiServe = boss_BiServe;
 		this.bI_RangeDate = bI_RangeDate;
 		this.bI_Security = bI_Security;
 		this.mapper = mapper;
+		this.bI_HttpMethod=bI_HttpMethod;
+
 
 	}
 
@@ -253,5 +259,34 @@ public class BI_Data_Controller {
 		}
 		return result;
 	}
+	
+	@PostMapping("BI_Data_Controller/accountLogin")
+	public String accountLogin(@RequestBody String accountJson) throws Exception {
+		AccountData account=mapper.readValue(accountJson, AccountData.class);
+		account.password=bI_Security.hashPassword(account.password);
+		String result =bI_HttpMethod.methodCase(accountJson,"post","localhost");
+//		String hashPassword=bI_Security.hashPassword("chungjen01");	
+//		System.out.print("hash後:"+hashPassword);
+//		System.out.print("驗證1:"+bI_Security.verifyPassword("chungjen01", hashPassword));
+//		System.out.print("驗證2:"+bI_Security.verifyPassword("love30720", hashPassword));
+		return result;
+	}
+	
+	
+	@GetMapping("BI_Data_Controller/accountLogin2")
+	public String accountLogin() throws Exception {
+		String accountJson = "{\"account\":\"Liang01\",\"password\":\"100000:AwNdScPJTn8b6p6nmE+Ykw==:vLhw0JrjWu6hTnJW/uc+XQ0cExaGdcs3cGDbhrmb6wo=\"}";
+
+		AccountData account=mapper.readValue(accountJson, AccountData.class);
+		
+		account.password="100000:AwNdScPJTn8b6p6nmE+Ykw==:vLhw0JrjWu6hTnJW/uc+XQ0cExaGdcs3cGDbhrmb6wo=";
+		String result =bI_HttpMethod.methodCase(accountJson,"post","http://localhost:8091/accountCheck");
+//		String hashPassword=bI_Security.hashPassword("chungjen01");	
+//		System.out.print("hash後:"+hashPassword);
+//		System.out.print("驗證1:"+bI_Security.verifyPassword("chungjen01", hashPassword));
+//		System.out.print("驗證2:"+bI_Security.verifyPassword("love30720", hashPassword));
+		return result;
+	}
+	
 
 }

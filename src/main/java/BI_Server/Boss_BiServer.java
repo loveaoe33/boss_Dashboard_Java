@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import BI_Lib.BI_HttpMethod;
 import BI_Lib.BI_JudgeCase;
 import BI_Object.RequestData;
 import JPA.Boss_BI_JPAController;
@@ -20,12 +21,14 @@ public class Boss_BiServer {
 	private Boss_BI_JPAController jpaController;
 	private BI_JudgeCase bI_JudgeCase;
 	private ObjectMapper mapper;
+	private BI_HttpMethod bI_HttpMethod;
 
 	@Autowired
-	public Boss_BiServer(Boss_BI_JPAController jpaController, BI_JudgeCase bI_JudgeCase, ObjectMapper mapper) {
+	public Boss_BiServer(Boss_BI_JPAController jpaController, BI_JudgeCase bI_JudgeCase, ObjectMapper mapper,BI_HttpMethod bI_HttpMethod) {
 		this.jpaController = jpaController;
 		this.bI_JudgeCase = bI_JudgeCase;
 		this.mapper = mapper;
+		this.bI_HttpMethod=bI_HttpMethod;
 	}
 
 	public String compareCash(RequestData caseData) throws JsonProcessingException { // compare condition amount chart
@@ -82,6 +85,7 @@ public class Boss_BiServer {
 		return jpaController.getRange(requestData, "", requestData.getCompareType().getStartDate(),
 				requestData.getCompareType().getEndDate(), code);
 	}
+	
 
 //	private String callRange_Compare() throws JsonProcessingException {  //get range data && compare
 //		jpaController.getRange_Compare("114", "1", "9","113","1","9");

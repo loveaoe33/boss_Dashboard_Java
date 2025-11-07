@@ -8,6 +8,7 @@ import org.springframework.context.annotation.Configuration;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import BI_Lib.BI_HttpMethod;
 import BI_Lib.BI_JudgeCase;
 import BI_Lib.BI_RangeDate;
 import BI_Lib.BI_Security;
@@ -65,5 +66,10 @@ public class BI_Config {
     BI_Security getSecurity() {
     	return new BI_Security();
 
+    }
+    
+    @Bean 
+    BI_HttpMethod getMethod() {
+    	return new BI_HttpMethod();
     }
 }
