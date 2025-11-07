@@ -1,5 +1,5 @@
 # 使用官方的 OpenJDK 作為基礎映像
-FROM openjdk:17-jdk-slim-buster
+FROM mcr.microsoft.com/openjdk/jdk:17-ubuntu
 # 或
 # FROM mcr.microsoft.com/openjdk/jdk:17-ubuntu
 # 設定工作目錄
