@@ -31,8 +31,7 @@ public class Boss_BiServer {
 		this.bI_HttpMethod=bI_HttpMethod;
 	}
 
-	public String compareCash(RequestData caseData) throws JsonProcessingException { // compare condition amount chart
-																						// data
+	public String compareCash(RequestData caseData) throws JsonProcessingException { // compare condition amount chart																						// data
 		HashMap<String, String> data = new HashMap<String, String>();
 		switch (caseData.getCompareRadio()) {
 		case "initData":
@@ -54,42 +53,28 @@ public class Boss_BiServer {
 	}
 
 	private String getInit_Amount() {// get year month local Operating amount temp
-
 		return jpaController.getInit_Amount();
-
 	}
 
 	private String getLastYearCash() { // get year Operating amount temp
 		return String.valueOf(jpaController.getLastYear_Amount("113"));
 	}
 
-	private String callCompareLast(RequestData requestData) throws JsonProcessingException { // get compare local month
-																								// && last year month
-																								// amount
+	private String callCompareLast(RequestData requestData) throws JsonProcessingException { // get compare local month																								// && last year mont																								// amount
 		String code = bI_JudgeCase.caseCheck(requestData);
 		return jpaController.callCompareLast(requestData, code);
-
 	}
 
 	private String callRangeCompare(RequestData requestData) throws JsonProcessingException {
 		requestData.getCompareType().normalizeDates();
 		String code = bI_JudgeCase.caseCheck(requestData);
 		return jpaController.callRangeCompare(requestData, code);
-
 	}
 
 	private String callRange(RequestData requestData) throws JsonProcessingException { // get range data no compare
 		String code = bI_JudgeCase.caseCheck(requestData);
 		System.out.print("code" + code);
-
 		return jpaController.getRange(requestData, "", requestData.getCompareType().getStartDate(),
 				requestData.getCompareType().getEndDate(), code);
 	}
-	
-
-//	private String callRange_Compare() throws JsonProcessingException {  //get range data && compare
-//		jpaController.getRange_Compare("114", "1", "9","113","1","9");
-//		return "Sucess";
-//	}
-
 }

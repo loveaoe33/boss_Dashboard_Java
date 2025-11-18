@@ -65,15 +65,11 @@ public class Boss_BI_JPAController {
 		ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(1);
 		Runnable task = () -> {
 			initLocalAmoint();
-			System.out.println("收益更新時間：" + java.time.LocalDateTime.now());
 		};
-
 		scheduler.scheduleAtFixedRate(task, 0, 10, TimeUnit.MINUTES);
-
 	}
 
 	public void initAmount() {
-
 		getLastYear_Amount(Integer.toString(bi_RangeDate.getYear() - 1));
 		getThisYear_Amount(Integer.toString(bi_RangeDate.getYear()));
 		getThie_Year_SelfAmount(Integer.toString(bi_RangeDate.getYear()));
@@ -82,7 +78,6 @@ public class Boss_BI_JPAController {
 	}
 
 	public void initLocalAmoint() {
-
 		getThisYear_Amount(Integer.toString(bi_RangeDate.getYear()));
 		getThie_Year_SelfAmount(Integer.toString(bi_RangeDate.getYear()));
 		getThisMonth_Amount(bi_RangeDate.getMonth());
@@ -91,7 +86,6 @@ public class Boss_BI_JPAController {
 
 	public BigInteger getLastYear_Amount(String Year) { // get this year last total
 		return last_Year_Amount = boss_BI_InitAmount.getBilAmount(Year);
-
 	}
 
 	public void getThisYear_Amount(String Year) {
@@ -120,15 +114,8 @@ public class Boss_BI_JPAController {
 	}
 
 	public HashMap<String, String> data_Local_Compare(RequestData caseData) { // localYear
-
 		HashMap<String, BigInteger> compareData; // compareData
 		return null;
-	}
-	public void getCompareLast(String caseIO) {
-
-	}
-	public void getCompareLast() {
-
 	}
 	public String getRange(RequestData requestData, String year, String startDate, String endDate, String code)
 			throws JsonProcessingException { 
@@ -201,38 +188,11 @@ public class Boss_BI_JPAController {
 		}
 	}
 
-//	public void callCompareLast() throws JsonProcessingException { // all case && all IO
-//		String lastYear = String.valueOf(bi_RangeDate.getYear() - 1);
-//		String thisYear = String.valueOf(bi_RangeDate.getYear());
-//		String range = String.valueOf(bi_RangeDate.getLocalMonth());
-//		int startMonth = 1;
-//		int endMonth = Integer.parseInt(range.replace("0", ""));
-//		ArrayList<RangeData> jsonData = buildRangeData(lastYear, startMonth, endMonth);
-//		ArrayList<RangeData> jsonData2 = buildRangeData(thisYear, startMonth, endMonth);
-//		System.out.println(mapper.writeValueAsString(jsonData));
-//		System.out.println(mapper.writeValueAsString(jsonData2));
-//	}
-
 	public String callRangeCompare(RequestData requestData, String code) {
 		String[] selectData_start = requestData.getCompareType().getStartDate().split("/");
 		String[] selectData_end = requestData.getCompareType().getEndDate().split("/");
 		String[] compareData_start = requestData.getCompareType().getCompareStartDate().split("/");
 		String[] compareData_end = requestData.getCompareType().getCompareEndDate().split("/");
-//		String compareProcess_start = bi_RangeDate.getProceeYear(selectData_start[0]) + selectData_start[1]
-//				+ selectData_start[2];
-//		String compareProcess_end = bi_RangeDate.getProceeYear(selectData_end[0]) + selectData_end[1]
-//				+ selectData_end[2];
-//		String selectProcess_start = bi_RangeDate.getProceeYear(selectData_start[0]) + selectData_start[1]
-//				+ selectData_start[2];
-//		String selectProcess_end = bi_RangeDate.getProceeYear(selectData_end[0]) + selectData_end[1]
-//				+ selectData_end[2];
-//		int select_startMonth = Integer.valueOf(selectData_start[1]);
-//		int select_endMonth = Integer.valueOf(selectData_end[2]);
-//		int compare_startMonth = Integer.valueOf(compareData_start[1]);
-//		int compare_endMonth = Integer.valueOf(compareData_end[2]);
-//		String range = String.valueOf(bi_RangeDate.getLocalMonth());
-//		int startMonth = 1;
-//		int endMonth = Integer.parseInt(range.replace("0", ""));
 		CompletableFuture<ArrayList<RangeData>> future1 = CompletableFuture
 				.supplyAsync(() -> buildRangeData(requestData, bi_RangeDate.getProceeYear(selectData_start[0]),
 						Integer.valueOf(selectData_start[1]), selectData_start[2], Integer.valueOf(selectData_end[1]), selectData_end[2], code));
@@ -246,124 +206,52 @@ public class Boss_BI_JPAController {
 		try {
 			ArrayList<RangeData> jsonData = future1.get();
 			ArrayList<RangeData> jsonData2 = future2.get();
-			System.out.println("resultsss" + jsonData);
-
 			if (jsonData == null || jsonData2 == null) {
 
 				return "none";
 			}
 			String resultString = mapper.writeValueAsString(jsonData) + "_" + mapper.writeValueAsString(jsonData2);
-			System.out.println("resultsss" + resultString);
-
 			return resultString;
 		} catch (Exception e) {
 			e.printStackTrace();
 			return "fail";
-
 		}
-
 	}
 
 	public ArrayList<RangeData> buildRangeData(RequestData requestData, String year, int startMonth,
 			String startDate_Local, int endMonth, String endDate_Local, String code) { // local && rangeYear
-
+		
 		ArrayList<RangeData> list = new ArrayList<>();
 		if (requestData.getCompareRadio().equals("lastYear")) {
 			for (int i = startMonth; i <= endMonth; i++) {
-			
 				String monthStr = (i < 10 ? "0" + i : String.valueOf(i));
 				RangeData data = RangeData.builder().keyMonth(i + "月").priceMonth(query.strategy(boss_BI_SqlWhere,
 						requestData, year + monthStr + "01", year + monthStr + "31", code)).build();
-
 				list.add(data);
 			}
-
 		} else if (requestData.getCompareRadio().equals("localYear") || requestData.getCompareRadio().equals("otherYear")) {
-
-			System.out.println("startDate_Local" + startDate_Local + "endDate_Local" + endDate_Local);
 			for (int i = startMonth; i <= endMonth; i++) {
 				String monthStr = (i < 10 ? "0" + i : String.valueOf(i));
 				if (startMonth == endMonth) {
 					RangeData data = RangeData.builder().keyMonth(i + "月").priceMonth(query.strategy(boss_BI_SqlWhere,
 							requestData, year + startDate_Local, year + endDate_Local, code)).build();
-
 					list.add(data);
-
 				} else if (i == startMonth) {
-
 					RangeData data = RangeData.builder().keyMonth(i + "月").priceMonth(query.strategy(boss_BI_SqlWhere,
 							requestData, year + startDate_Local, year + monthStr + "31", code)).build();
-
 					list.add(data);
-
 				} else if (i == endMonth) {
-
 					RangeData data = RangeData.builder().keyMonth(i + "月").priceMonth(query.strategy(boss_BI_SqlWhere,
 							requestData, year + monthStr + "01", year + endDate_Local, code)).build();
-
 					list.add(data);
 				} else {
 
 					RangeData data = RangeData.builder().keyMonth(i + "月").priceMonth(query.strategy(boss_BI_SqlWhere,
 							requestData, year + monthStr + "01", year + monthStr + "31", code)).build();
-
 					list.add(data);
-
 				}
-
 			}
-
 		}
-
-		System.out.print(list);
 		return list;
 	}
-
-//	public ArrayList<RangeData> buildRangeData(RequestData requestData, String year, String startMonth,
-//			String startDate, String endMonth, String endDate, String code) { // other year
-//
-//		int startPoint = Integer.valueOf(startMonth);
-//		int endPoint = Integer.valueOf(endMonth);
-//		if (requestData.getCompareRadio().equals("otherYear")) {
-//			ArrayList<RangeData> list = new ArrayList<>();
-//			for (int i = startPoint; i <= endPoint; i++) {
-//				String monthStr = (i < 10 ? "0" + i : String.valueOf(i));
-////				String monthEnd = (i < 10 ? "0" + i : String.valueOf(i));
-//
-//				if (startPoint == endPoint) {
-//					RangeData endData = RangeData.builder().keyMonth(i + "月")
-//							.priceMonth(query.strategy(boss_BI_SqlWhere, requestData, year + monthStr + startDate,
-//									year + monthStr + endDate, code))
-//							.build();
-//					list.add(endData);
-//
-//				} else if (i == endPoint) {
-//					RangeData endData = RangeData.builder().keyMonth(i + "月")
-//							.priceMonth(query.strategy(boss_BI_SqlWhere, requestData, year + monthStr + "01",
-//									year + monthStr + endDate, code))
-//							.build();
-//					list.add(endData);
-//
-//				} else if (i == startPoint) {
-//					RangeData endData = RangeData.builder().keyMonth(i + "月")
-//							.priceMonth(query.strategy(boss_BI_SqlWhere, requestData, year + monthStr + startDate,
-//									year + monthStr + "31", code))
-//							.build();
-//					list.add(endData);
-//				} else {
-//					RangeData startData = RangeData.builder().keyMonth(i + "月")
-//							.priceMonth(query.strategy(boss_BI_SqlWhere, requestData, year + monthStr + "01",
-//									year + monthStr + "31", code))
-//							.build();
-//					list.add(startData);
-//
-//				}
-//			}
-//
-//			return list;
-//		}
-//		return null;
-//
-//	}
-
 }

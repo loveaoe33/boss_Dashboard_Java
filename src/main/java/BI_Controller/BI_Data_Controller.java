@@ -45,19 +45,16 @@ public class BI_Data_Controller {
 
 	@Autowired
 	public BI_Data_Controller(Boss_BiServer boss_BiServe, BI_RangeDate bI_RangeDate, ObjectMapper mapper,
-			BI_Security bI_Security,BI_HttpMethod bI_HttpMethod) {
-
+			BI_Security bI_Security, BI_HttpMethod bI_HttpMethod) {
 		this.boss_BiServe = boss_BiServe;
 		this.bI_RangeDate = bI_RangeDate;
 		this.bI_Security = bI_Security;
 		this.mapper = mapper;
-		this.bI_HttpMethod=bI_HttpMethod;
-
+		this.bI_HttpMethod = bI_HttpMethod;
 
 	}
 
 //	@RequestParam String sqlSelect
-
 	@GetMapping("BI_Data_Controller/cicdTest2") // compareLastMonth
 	public String cicdTest2() {
 		return "CICDSucesaddddd555ddddddddddsaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaddddddsds";
@@ -69,151 +66,34 @@ public class BI_Data_Controller {
 	}
 
 	@GetMapping("BI_Data_Controller/callCompareLast") // compareLastMonth
-	public String callCompareLast(HttpServletRequest request,@RequestParam String sqlSelect) throws JsonProcessingException { // ok
+	public String callCompareLast(HttpServletRequest request, @RequestParam String sqlSelect)
+			throws JsonProcessingException { // ok
 		HashMap<String, String> result = new HashMap<>();
-//		CompareType compareType = CompareType.builder().startDate("").endDate("")
-//				.compareStartDate("").compareEndDate("").build();
-//
-//		RequestData data = RequestData.builder().amountCase("健保/自費").chartType(null).compareRadio("lastYear")
-//				.ouLldCase("門診/住院").compareType(compareType).build();
-		
-//		if (bI_Security.check_Adress(request)) {
-//			RequestData data = mapper.readValue(sqlSelect, RequestData.class);
-//			return boss_BiServe.compareCash(data);
-//
-//		} else {
-//			return "None Primission";
-//
-//		}
 		RequestData data = mapper.readValue(sqlSelect, RequestData.class);
 		return boss_BiServe.compareCash(data);
-		
-
 	}
 
-//	@GetMapping("BI_Data_Controller/callCompareLasttest") // compareLastMonth
-//	public HashMap<String, String> callCompareLasttest() throws JsonProcessingException { // ok
-//		HashMap<String, String> result = new HashMap<>();
-//		CompareType compareType = CompareType.builder().startDate("20250101").endDate("20250131")
-//				.compareStartDate("20240101").compareEndDate("20240131").build();
-//
-//		RequestData data = RequestData.builder().amountCase("健保/自費").chartType(null).compareRadio("lastYear")
-//				.ouLldCase("門診/住院").compareType(compareType).build();
-//
-//		if (boss_BiServe.compareCash(data).equals("fail")) {
-//			System.out.print("進1");
-//
-//			return null;
-//		} else {
-//			System.out.print("進2");
-//			String[] json = boss_BiServe.compareCash(data).split("_");
-//			result.put("lastYear", json[0]);
-//			result.put("thisYear", json[1]);
-//			return result;
-//
-//		}
-//
-//	}
-
-//	@GetMapping("BI_Data_Controller/callCompareLasttest2") // compareLastMonth
-//	public HashMap<String, String> callCompareLasttest2() throws JsonProcessingException { // ok
-//		HashMap<String, String> result = new HashMap<>();
-//		CompareType compareType = CompareType.builder().startDate("20250101").endDate("20250531")
-//				.compareStartDate("20240401").compareEndDate("20241131").build();
-//
-//		RequestData data = RequestData.builder().amountCase("健保/自費").chartType(null).compareRadio("lastYear")
-//				.ouLldCase("住院").compareType(compareType).build();
-//
-//		if (boss_BiServe.compareCash(data).equals("fail")) {
-//			System.out.print("進1");
-//
-//			return null;
-//		} else {
-//			if (boss_BiServe.compareCash(data) != "") {
-//				System.out.print("進2sss" + boss_BiServe.compareCash(data));
-//
-//				String[] json = boss_BiServe.compareCash(data).split("_");
-//				result.put("lastYear", json[0]);
-//				result.put("thisYear", json[1]);
-//				return result;
-//
-//			}
-//
-//			return null;
-//
-//		}
-//
-//	}
-
 	@GetMapping("BI_Data_Controller/callCompareOtherYear") // compareLastMonth
-	public String callCompareOtherYear(HttpServletRequest request,@RequestParam String sqlSelect) throws JsonProcessingException { // ok
-
+	public String callCompareOtherYear(HttpServletRequest request, @RequestParam String sqlSelect)
+			throws JsonProcessingException { // ok
 		RequestData requestData = mapper.readValue(sqlSelect, RequestData.class);
-
-//		CompareType compareType = CompareType.builder().startDate("2025/01/03").endDate("2025/11/31")
-//				.compareStartDate("2024/04/03").compareEndDate("2024/10/31").build();
-//
-//		RequestData data = RequestData.builder().amountCase("健保/自費").chartType(null).compareRadio("otherYear")
-//				.ouLldCase("住院").compareType(compareType).build();
-//      
-//		if (bI_Security.check_Adress(request)) {
-//			return boss_BiServe.compareCash(requestData);
-//		} else {
-//			return "None Primission";
-//		}		
 		return boss_BiServe.compareCash(requestData);
-
 	}
 
 	@GetMapping("BI_Data_Controller/callRangeAmount")
-	public String callRangeAmount(HttpServletRequest request,@RequestParam String sqlSelect) throws JsonProcessingException {
-//		RequestData data = RequestData.builder().amountCase(null).chartType(null).compareRadio("localYear")
-//				.compareType(null).build();
-//		System.out.print(sqlSelect);
-//		
-//		CompareType compareType = CompareType.builder().startDate("2025/09/03").endDate("2025/12/31")
-//				.compareStartDate("2024/09/03").compareEndDate("2024/11/31").build();
-
-//		RequestData data = RequestData.builder().amountCase("健保/自費").chartType(null).compareRadio("otherYear")
-//				.ouLldCase("住院").compareType(compareType).build();
-		
-//		if (bI_Security.check_Adress(request)) {
-//			RequestData requestData = mapper.readValue(sqlSelect, RequestData.class);
-//			return boss_BiServe.compareCash(requestData);
-//
-//		} else {
-//			return "None Primission";
-//
-//
-//		}
+	public String callRangeAmount(HttpServletRequest request, @RequestParam String sqlSelect)
+			throws JsonProcessingException {
 		RequestData requestData = mapper.readValue(sqlSelect, RequestData.class);
-
 		return boss_BiServe.compareCash(requestData);
-
-
 	}
 
 	@ApiResponses({ @ApiResponse(responseCode = "200", description = "發送成功"),
-			@ApiResponse(responseCode = "400", description = "參數錯誤")})
+			@ApiResponse(responseCode = "400", description = "參數錯誤") })
 	@GetMapping("BI_Data_Controller/initAmountData")
-	public String initAmointData(HttpServletRequest request)
-			throws JsonProcessingException { // initData
-
-//		if (bI_Security.check_Adress(request)) {
-//			RequestData data = RequestData.builder().amountCase(null).chartType(null).compareRadio("initData")
-//					.compareType(null).build();
-//			return boss_BiServe.compareCash(data);
-//
-//		} else {
-//			return "0_0_0_0_0_bI_"+bI_Security.get_Adress(request);
-//
-//		}
-		
+	public String initAmointData(HttpServletRequest request) throws JsonProcessingException { // initData
 		RequestData data = RequestData.builder().amountCase(null).chartType(null).compareRadio("initData")
 				.compareType(null).build();
 		return boss_BiServe.compareCash(data);
-		
-
 	}
 
 	@Operation(summary = "select condition")
@@ -221,10 +101,6 @@ public class BI_Data_Controller {
 			@ApiResponse(responseCode = "400", description = "參數錯誤") })
 	@GetMapping("BI_Data_Controller/test2")
 	public String getSQLSelect(@RequestParam String sqlSelect) throws JsonMappingException, JsonProcessingException {
-		System.out.println("有近2" + sqlSelect);
-
-//		RequestData requestData = mapper.readValue(sqlSelect, RequestData.class);
-//		System.out.println("有近2" + requestData.getChartType());
 		return "123";
 	}
 
@@ -259,34 +135,18 @@ public class BI_Data_Controller {
 		}
 		return result;
 	}
-	
-	@PostMapping("BI_Data_Controller/accountLogin")
-	public String accountLogin(@RequestBody String accountJson) throws Exception {
-		AccountData account=mapper.readValue(accountJson, AccountData.class);
-		account.password=bI_Security.hashPassword(account.password);
-		String result =bI_HttpMethod.methodCase(accountJson,"post","localhost");
-//		String hashPassword=bI_Security.hashPassword("chungjen01");	
-//		System.out.print("hash後:"+hashPassword);
-//		System.out.print("驗證1:"+bI_Security.verifyPassword("chungjen01", hashPassword));
-//		System.out.print("驗證2:"+bI_Security.verifyPassword("love30720", hashPassword));
-		return result;
-	}
-	
-	
+
 	@GetMapping("BI_Data_Controller/accountLogin2")
 	public String accountLogin() throws Exception {
 		String accountJson = "{\"account\":\"Liang01\",\"password\":\"100000:AwNdScPJTn8b6p6nmE+Ykw==:vLhw0JrjWu6hTnJW/uc+XQ0cExaGdcs3cGDbhrmb6wo=\"}";
-
-		AccountData account=mapper.readValue(accountJson, AccountData.class);
-		
-		account.password="100000:AwNdScPJTn8b6p6nmE+Ykw==:vLhw0JrjWu6hTnJW/uc+XQ0cExaGdcs3cGDbhrmb6wo=";
-		String result =bI_HttpMethod.methodCase(accountJson,"post","http://localhost:8091/accountCheck");
+		AccountData account = mapper.readValue(accountJson, AccountData.class);
+		account.password = "100000:AwNdScPJTn8b6p6nmE+Ykw==:vLhw0JrjWu6hTnJW/uc+XQ0cExaGdcs3cGDbhrmb6wo=";
+		String result = bI_HttpMethod.methodCase(accountJson, "post", "http://localhost:8091/accountCheck");
 //		String hashPassword=bI_Security.hashPassword("chungjen01");	
 //		System.out.print("hash後:"+hashPassword);
 //		System.out.print("驗證1:"+bI_Security.verifyPassword("chungjen01", hashPassword));
 //		System.out.print("驗證2:"+bI_Security.verifyPassword("love30720", hashPassword));
 		return result;
 	}
-	
 
 }
